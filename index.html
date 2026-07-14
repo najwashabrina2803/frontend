@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Mesin Sewa (AMC)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header>
+      <div>
+        <h1>Dashboard Mesin Sewa (AMC)</h1>
+        <p>Monitoring operasional harian dan unit pelaksana.</p>
+      </div>
+      <div class="auth-status">
+        <div><strong>Peran:</strong> <span id="currentRoleLabel">Belum login</span></div>
+        <button type="button" id="logoutButton" class="secondary hidden">Logout</button>
+      </div>
+    </header>
+
+    <div id="loginModal" class="modal-backdrop open">
+      <div class="modal">
+        <h2>Login Dashboard</h2>
+        <p>Masuk sebagai Operator atau Super Admin.</p>
+        <form id="loginForm">
+          <label>
+            Username
+            <input type="text" id="username" required />
+          </label>
+          <label>
+            Password
+            <input type="password" id="password" required />
+          </label>
+          <div class="form-actions">
+            <button type="submit">Login</button>
+          </div>
+          <p class="login-help">Gunakan <strong>operator/operator123</strong> atau <strong>superadmin/admin123</strong></p>
+        </form>
+      </div>
+    </div>
+
+    <section class="summary-cards">
+      <article>
+        <h2>Operasional Harian</h2>
+        <p>Monitoring SFC, KWh, eFOR, dan status unit.</p>
+      </article>
+      <article>
+        <h2>Unit Pelaksana</h2>
+        <p>Unit Kalimantan, Sulawesi, Nusa Tenggara, Maluku, Papua, Jakarta.</p>
+      </article>
+    </section>
+
+    <section class="panel summary-panel">
+      <h2>Ringkasan Operasional</h2>
+      <div class="summary-cards" id="summaryCards">
+        <article>
+          <h3>Total Data</h3>
+          <p id="summaryCount">0</p>
+        </article>
+        <article>
+          <h3>Total KWh</h3>
+          <p id="summaryKwh">0</p>
+        </article>
+        <article>
+          <h3>Rata-rata SFC</h3>
+          <p id="summarySfc">0.00</p>
+        </article>
+        <article>
+          <h3>Rata-rata eFOR</h3>
+          <p id="summaryEfor">0.0%</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Tambah Data Operasional</h2>
+      <form id="dataForm">
+        <div class="form-grid">
+          <label>
+            Unit Pelaksana
+            <select id="unitPelaksana" required>
+              <option value="">Pilih unit pelaksana</option>
+              <option>Unit Pelaksana Kalimantan 1</option>
+              <option>Unit Pelaksana Kalimantan 2</option>
+              <option>Unit Pelaksana Sulawesi 1</option>
+              <option>Unit Pelaksana Sulawesi 2</option>
+              <option>Unit Pelaksana Nusa Tenggara</option>
+              <option>Unit Pelaksana Maluku</option>
+              <option>Unit Pelaksana Maluku Utara</option>
+              <option>Unit Pelaksana Papua</option>
+              <option>Kantor Operasional Jakarta</option>
+            </select>
+          </label>
+          <label>
+            Tanggal
+            <input type="date" id="tanggal" required />
+          </label>
+          <label>
+            SFC
+            <input type="number" id="sfc" step="0.01" min="0" required />
+          </label>
+          <label>
+            KWh Dihasilkan
+            <input type="number" id="kwh" step="1" min="0" required />
+          </label>
+          <label>
+            eFOR (%)
+            <input type="number" id="efor" step="0.1" min="0" max="100" required />
+          </label>
+          <label>
+            Catatan
+            <input type="text" id="catatan" placeholder="Opsional" />
+          </label>
+        </div>
+        <div class="form-actions">
+          <button type="submit" id="submitButton">Tambah data</button>
+          <button type="button" id="cancelEditButton" class="secondary hidden">Batal edit</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <h2>Daftar Data Operasional</h2>
+        <span id="roleHint"></span>
+      </div>
+      <div class="table-controls">
+        <label>
+          Filter UP:
+          <select id="filterUnit">
+            <option value="">Semua UP</option>
+            <option>Unit Pelaksana Kalimantan 1</option>
+            <option>Unit Pelaksana Kalimantan 2</option>
+            <option>Unit Pelaksana Sulawesi 1</option>
+            <option>Unit Pelaksana Sulawesi 2</option>
+            <option>Unit Pelaksana Nusa Tenggara</option>
+            <option>Unit Pelaksana Maluku</option>
+            <option>Unit Pelaksana Maluku Utara</option>
+            <option>Unit Pelaksana Papua</option>
+            <option>Kantor Operasional Jakarta</option>
+          </select>
+        </label>
+        <button type="button" id="exportCsvButton" class="secondary">Export CSV</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Tanggal</th>
+              <th>Unit Pelaksana</th>
+              <th>SFC</th>
+              <th>KWh</th>
+              <th>eFOR</th>
+              <th>Catatan</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="dataList"></tbody>
+        </table>
+      </div>
+      <p id="dataDisplayInfo" class="data-display-info" aria-live="polite"></p>
+      <div id="dataLoadSentinel" class="data-load-sentinel" aria-hidden="true">
+        <span>Gulir ke bawah untuk memuat data berikutnya</span>
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

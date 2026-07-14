@@ -1,0 +1,21 @@
+{
+  "name": "dashboard-mesin-sewa",
+  "version": "1.0.0",
+  "description": "Aplikasi dashboard sederhana untuk monitoring operasional harian mesin sewa dengan dua peran pengguna:",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "laravel-vite-plugin": "^3.1.3",
+    "vite": "^8.1.4"
+  },
+  "devDependencies": {
+    "autoprefixer": "^10.5.2",
+    "postcss": "^8.5.19",
+    "tailwindcss": "^4.3.2"
+  }
+}
